@@ -79,12 +79,75 @@ const urls = [
   "https://cs8.babysfera.ru/s/660x/c/7/2/b/008b28be3d361d2c092b3e3c67a3d164f02.jpeg",
   "https://cs8.babysfera.ru/s/660x/e/e/1/2/00816801b1d6ce3e0c25907a76ddb920a1d.jpeg"
 ];
-const catalog=urls.map(url=>({id:url,url,source:url.includes('anekdotbar.ru')?'https://anekdotbar.ru/memy/koty/':'https://www.baby.ru/articles/drugoe/memy-s-kotami/',label:url.includes('anekdotbar.ru')?'Anekdotbar':'Baby.ru'}));
+const fishkiUrls = [
+  "https://cdn.fishki.net/upload/post/2020/01/26/3211572/b8aecd979f99c3e7965beb01f786a751.jpg",
+  "https://cdn.fishki.net/upload/post/2020/01/26/3211572/157927290915221322.jpg",
+  "https://cdn.fishki.net/upload/post/2020/01/26/3211572/157935556018347429.jpg",
+  "https://cdn.fishki.net/upload/post/2020/01/26/3211572/157985319913804102.jpg",
+  "https://cdn.fishki.net/upload/post/2020/01/26/3211572/157994172415425584.jpg",
+  "https://cdn.fishki.net/upload/post/2020/01/26/3211572/157996933115799273.jpg",
+  "https://cdn.fishki.net/upload/post/2020/01/26/3211572/1578917303163627588.jpg",
+  "https://cdn.fishki.net/upload/post/2020/01/26/3211572/1578924246198613168.jpg",
+  "https://cdn.fishki.net/upload/post/2020/01/26/3211572/1579094842125931632.jpg",
+  "https://cdn.fishki.net/upload/post/2020/01/26/3211572/1579109862126922683.jpg",
+  "https://cdn.fishki.net/upload/post/2020/01/26/3211572/1579199918148785768.jpg",
+  "https://cdn.fishki.net/upload/post/2020/01/26/3211572/1579203400148779349.jpg",
+  "https://cdn.fishki.net/upload/post/2020/01/26/3211572/1579505933188898996.jpg",
+  "https://cdn.fishki.net/upload/post/2020/01/26/3211572/1579506486143461888.jpg",
+  "https://cdn.fishki.net/upload/post/2020/01/26/3211572/1579526956131965205.jpg",
+  "https://cdn.fishki.net/upload/post/2020/01/26/3211572/fxhahiix1tm.jpg",
+  "https://cdn.fishki.net/upload/post/2020/01/26/3211572/tn/vf-xkxeojpq.jpg",
+  "https://cdn.fishki.net/upload/post/2020/01/26/3211572/c389816420a30b993adea31c2d23a7b6.png",
+  "https://cdn.fishki.net/upload/post/2020/01/26/3211572/tn/74b54510ebd5f92783aae78793dde4d3.jpg",
+  "https://cdn.fishki.net/upload/post/2020/01/26/3211572/tn/b3e2d4e765f5037db6d8dfd872ee0118.jpg",
+  "https://cdn.fishki.net/upload/post/2020/01/26/3211572/tn/907b3c2d3e0004650355e02bf2db09f8.jpg",
+  "https://cdn.fishki.net/upload/post/2020/01/26/3211572/tn/fb2ea818f09296ff2f50904f362f1f98.jpg",
+  "https://cdn.fishki.net/upload/post/2020/01/26/3211572/tn/56d29dd7ef352fbbb2bb3d5e4359a270.jpg",
+  "https://cdn.fishki.net/upload/post/2020/01/26/3211572/gallery/tn/omwo8trlp-s.jpg",
+  "https://cdn.fishki.net/upload/post/2020/01/26/3211572/gallery/tn/webgexgg2tk.jpg",
+  "https://cdn.fishki.net/upload/post/2020/01/26/3211572/gallery/tn/hd-0b2c94760d.jpg",
+  "https://cdn.fishki.net/upload/post/2020/01/26/3211572/gallery/tn/hd-29e5f88421.jpg",
+  "https://cdn.fishki.net/upload/post/2020/01/26/3211572/gallery/tn/hd-989c1cdc76.jpg",
+  "https://cdn.fishki.net/upload/post/2020/01/26/3211572/gallery/tn/hd-7353074546.jpg",
+  "https://cdn.fishki.net/upload/post/2020/01/26/3211572/gallery/tn/hd-ba81699a79.jpg"
+];
+urls.push(...fishkiUrls);
+const catalog=[...new Set(urls)].map(url=>({id:url,url,source:url.includes('fishki.net')?'https://m.fishki.net/3211572-20--zhiznennyh-i-dobryh-memov-s-kotikami.html':url.includes('anekdotbar.ru')?'https://anekdotbar.ru/memy/koty/':'https://www.baby.ru/articles/drugoe/memy-s-kotami/',label:url.includes('fishki.net')?'Fishki.net':url.includes('anekdotbar.ru')?'Anekdotbar':'Baby.ru'}));
+const orderKey='cat-therapy-v4-history';
+let history=read(orderKey).filter(id=>urls.includes(id));
+if(!history.length) history=[...seen].filter(id=>urls.includes(id));
+const cooldown=new Map();
+const cooldownMs=120000;
+function noteShown(id){history=history.filter(x=>x!==id);history.push(id);save(orderKey,history);remember(id);}
+// All successfully shown URLs are tracked across visits. Failed ones are not marked seen.
+// A fresh random queue is preferred to repeated pictures, with a temporary retry cooldown.
+
 function loadImage(item,ms=3800){return new Promise((resolve,reject)=>{const img=new Image();img.referrerPolicy='no-referrer';let done=false;const t=setTimeout(()=>finish(false),ms);function finish(ok){if(done)return;done=true;clearTimeout(t);img.onload=img.onerror=null;if(!ok)img.removeAttribute('src');ok?resolve({...item,img}):reject(Error('Image unavailable'))}img.onload=()=>finish(true);img.onerror=()=>finish(false);img.src=item.url})}
-function candidates(items){const list=shuffle(items.slice());const result=[];for(const label of shuffle(['Anekdotbar','Baby.ru'])){const i=list.findIndex(x=>x.label===label);if(i>=0)result.push(list.splice(i,1)[0])}return result.concat(list)}
-async function tryItems(items){const ordered=candidates(items);for(let i=0;i<Math.min(ordered.length,6);i+=2){try{return await Promise.any(ordered.slice(i,i+2).map(x=>loadImage(x)))}catch{}}return null}
-async function catPhoto(){const valid=new Set(urls);seen=new Set([...seen].filter(x=>valid.has(x)));if(catalog.every(x=>seen.has(x.id))){const last=[...seen].at(-1);seen=new Set(last?[last]:[]);save(seenKey,[...seen])}return await tryItems(catalog.filter(x=>!seen.has(x.id)&&x.id!==lastId))}
-async function next(){if(busy)return;busy=true;theme();el('next').disabled=true;el('picture').setAttribute('aria-busy','true');el('loading').hidden=false;el('source').hidden=true;el('memeText').hidden=true;el('caption').textContent='Кот уже в пути.';try{const item=await catPhoto();if(item){lastId=item.id;remember(item.id);const old=el('cat');item.img.id='cat';item.img.alt='Случайный русскоязычный мем с котом';old.replaceWith(item.img);el('cat').hidden=false;el('fallback').hidden=true;el('source').href=item.source;el('source').textContent='Источник: '+item.label;el('source').hidden=false;el('foot').textContent='Новая порция кототерапии по кнопке.';el('caption').textContent='Свежая порция кототерапии.'}else{el('cat').hidden=true;el('fallback').hidden=false;el('foot').textContent='Картинки пока недоступны. Попробуй ещё раз.';el('caption').textContent='Дежурный кот на связи.';el('memeText').textContent=phrase();el('memeText').hidden=false}}finally{el('loading').hidden=true;el('picture').setAttribute('aria-busy','false');el('next').disabled=false;busy=false}}
+function candidates(items){return shuffle(items.slice())}
+async function tryItems(items){
+  const ordered=items.slice();
+  for(let i=0;i<ordered.length;i+=5){
+    const group=ordered.slice(i,i+5);
+    // Wait for this batch, then take the earliest item in the shuffled order, not the fastest host.
+    const loaded=await Promise.all(group.map(async item=>{try{return await loadImage(item,2600)}catch{cooldown.set(item.id,Date.now()+cooldownMs);return null}}));
+    const first=loaded.find(Boolean);if(first)return first;
+  }
+  return null;
+}
+async function catPhoto(){
+  // Read other-tab changes, if available. The list stores oldest to newest.
+  const stored=read(orderKey);if(stored.length)history=stored.filter(id=>urls.includes(id));
+  const latest=lastId||history.at(-1);
+  const ready=x=>(cooldown.get(x.id)||0)<=Date.now();
+  const unseen=candidates(catalog.filter(x=>!history.includes(x.id)&&x.id!==latest));
+  const fresh=await tryItems(unseen.filter(ready));if(fresh)return fresh;
+  // If every reachable picture has been shown, reuse least recently seen, never the last one.
+  const old=history.filter(id=>id!==latest).map(id=>catalog.find(x=>x.id===id)).filter(Boolean);
+  const repeat=await tryItems(old.filter(ready));if(repeat)return repeat;
+  // Retry only after all other eligible images failed. The last image is not reused.
+  return null;
+}
+async function next(){if(busy)return;busy=true;theme();el('next').disabled=true;el('picture').setAttribute('aria-busy','true');el('loading').hidden=false;el('source').hidden=true;el('memeText').hidden=true;el('caption').textContent='Кот уже в пути.';try{const item=await catPhoto();if(item){lastId=item.id;noteShown(item.id);const old=el('cat');item.img.id='cat';item.img.alt='Случайный русскоязычный мем с котом';old.replaceWith(item.img);el('cat').hidden=false;el('fallback').hidden=true;el('source').href=item.source;el('source').textContent='Источник: '+item.label;el('source').hidden=false;el('foot').textContent='Новая порция кототерапии по кнопке.';el('caption').textContent='Свежая порция кототерапии.'}else{el('cat').hidden=true;el('fallback').hidden=false;el('foot').textContent='Новые картинки пока недоступны. Попробуй ещё раз чуть позже.';el('caption').textContent='Дежурный кот на связи.';el('memeText').textContent=phrase();el('memeText').hidden=false}}finally{el('loading').hidden=true;el('picture').setAttribute('aria-busy','false');el('next').disabled=false;busy=false}}
 el('next').addEventListener('click',next);theme();next();window.addEventListener('pageshow',e=>{if(e.persisted)next()});
 </script>
 </body>
