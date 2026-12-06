@@ -1,154 +1,133 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#f6eee6">
-<title>Кототерапия</title>
-<style>
-:root{color-scheme:light;--bg:#f6eee6;--panel:#fffaf4;--ink:#593a30;--muted:#886f62;--accent:#805445;--line:#e7d6c8;--pink:#e6abb5;--shadow:0 12px 42px #70503a12}
-:root.night{color-scheme:dark;--bg:#151b30;--panel:#222b43;--ink:#f8e9d8;--muted:#b9bbcc;--accent:#d9a8b8;--line:#3a465e;--pink:#dea9b8;--shadow:0 12px 42px #0003}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100svh;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;display:grid;place-items:center;padding:24px 16px max(24px,env(safe-area-inset-bottom))}main{width:min(100%,440px);text-align:center}.brand{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--muted);font-size:10px;font-weight:750;letter-spacing:.18em;text-transform:uppercase}.paw{width:37px;height:37px;color:var(--accent)}h1{font-family:Georgia,serif;font-size:clamp(29px,7vw,39px);line-height:1.13;letter-spacing:-.04em;margin:19px 0 9px}.sub{color:var(--muted);margin:0 0 22px;font-size:14px;line-height:1.5}.card{padding:10px;border:1px solid var(--line);border-radius:26px;background:var(--panel);box-shadow:var(--shadow)}.picture{position:relative;min-height:200px;aspect-ratio:4/4;display:grid;place-items:center;overflow:hidden;border-radius:18px;background:var(--bg)}.picture img{width:100%;height:100%;position:absolute;inset:0;object-fit:contain}.picture svg{width:70%;max-height:230px}.picture[aria-busy=true] img{opacity:.35}.loading{position:absolute;inset:0;display:grid;place-content:center;background:var(--bg);color:var(--muted);font-size:14px;z-index:2;gap:12px}.loading[hidden], [hidden]{display:none!important}.spinner{width:26px;height:26px;border:2px solid var(--line);border-top-color:var(--accent);border-radius:50%;margin:auto;animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}.caption{padding:15px 8px 10px;min-height:73px;display:grid;align-content:center;font-size:17px;font-weight:650;line-height:1.4}.source{font-size:11px;color:var(--muted);text-decoration:none;display:inline-block;margin-bottom:8px}.source:hover{text-decoration:underline}button{width:100%;margin-top:16px;border:0;border-radius:17px;padding:17px;background:var(--accent);color:var(--panel);font:inherit;font-weight:750;font-size:17px;cursor:pointer;min-height:56px;box-shadow:var(--shadow);-webkit-tap-highlight-color:transparent}button:active{transform:scale(.985)}button:disabled{opacity:.65;cursor:wait}button:focus-visible,a:focus-visible{outline:3px solid var(--pink);outline-offset:3px}.foot{margin:17px 0 0;color:var(--muted);font-size:12px}.tiny{font-size:12px;font-weight:500;letter-spacing:0}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}@media(max-height:700px){body{padding-top:16px;padding-bottom:16px}.picture{aspect-ratio:4/3}h1{margin-top:10px}.sub{margin-bottom:13px}}
-.picture .meme-text{position:absolute;left:8px;right:8px;bottom:8px;z-index:1;margin:0;padding:10px 12px;border-radius:12px;background:#171311d9;color:#fff;font-size:clamp(17px,4.7vw,23px);font-weight:850;line-height:1.2;text-shadow:0 1px 3px #000;white-space:pre-line;overflow-wrap:anywhere}.picture img{object-fit:contain}.caption{min-height:44px;font-size:14px;color:var(--muted)}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Экстренная кототерапия</title>
+  <style>
+    :root{
+      --bg:#f7f0e7; --card:#fffaf4; --text:#3a2a22; --muted:#7a6558;
+      --accent:#efb8b4; --accent2:#8b5e3c; --button:#f3d8d4;
+      --shadow:0 12px 28px rgba(72,48,32,.14);
+    }
+    @media (prefers-color-scheme: dark){
+      :root{
+        --bg:#0f1321; --card:#161d31; --text:#f4eedf; --muted:#b7b0a0;
+        --accent:#9db9ff; --accent2:#ffd089; --button:#23304f;
+        --shadow:0 16px 36px rgba(0,0,0,.35);
+      }
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:linear-gradient(180deg,var(--bg),#efe0d4 120%);color:var(--text)}
+    .wrap{max-width:720px;margin:0 auto;padding:18px 14px 28px}
+    .card{background:var(--card);border-radius:22px;box-shadow:var(--shadow);padding:18px}
+    h1{margin:4px 0 6px;font-size:28px;line-height:1.1}
+    .sub{margin:0 0 18px;color:var(--muted);font-size:15px}
+    .status{font-size:13px;color:var(--muted);margin:4px 0 14px}
+    .imgbox{position:relative;border-radius:18px;overflow:hidden;background:#ece4da;min-height:280px;display:flex;align-items:center;justify-content:center}
+    .imgbox img{width:100%;height:auto;display:block;max-height:72vh;object-fit:contain;background:#00000008}
+    .caption{position:absolute;left:12px;right:12px;bottom:12px;padding:10px 12px;border-radius:14px;background:rgba(27,20,17,.68);color:#fff;font-weight:700;line-height:1.25;backdrop-filter:blur(6px);text-shadow:0 1px 1px rgba(0,0,0,.3)}
+    .bar{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+    button{border:none;border-radius:14px;padding:13px 16px;font-size:16px;font-weight:700;color:var(--text);background:var(--button);cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.08)}
+    button.primary{background:linear-gradient(180deg,var(--accent),#f2d6d3)}
+    .small{font-size:13px;color:var(--muted);margin-top:12px;line-height:1.45}
+    .counter{display:inline-block;padding:8px 10px;background:#00000008;border-radius:12px;font-size:14px;margin-top:10px}
+  </style>
 </head>
 <body>
-<main>
-<div class="brand"><svg class="paw" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="currentColor" opacity=".13"/><g fill="currentColor"><ellipse cx="15" cy="27" rx="6" ry="8" transform="rotate(-28 15 27)"/><ellipse cx="26" cy="16" rx="6" ry="8" transform="rotate(-12 26 16)"/><ellipse cx="39" cy="16" rx="6" ry="8" transform="rotate(12 39 16)"/><ellipse cx="50" cy="27" rx="6" ry="8" transform="rotate(28 50 27)"/><path d="M32 29C24 29 13 43 18 49C22 55 29 49 32 49S42 55 46 49C51 43 40 29 32 29Z"/></g></svg>Экстренная кототерапия</div>
-<h1>Так, кто тут грустит?</h1><p class="sub" id="subtitle">Один кот — одна маленькая передышка.</p>
-<section class="card" aria-label="Случайный кот">
-<div class="picture" id="picture" aria-busy="true">
-<svg id="fallback" viewBox="0 0 300 260" role="img" aria-label="Нарисованный шоколадный кот" hidden><ellipse cx="150" cy="231" rx="89" ry="12" fill="#805445" opacity=".16"/><path d="M100 178Q69 204 90 223Q106 230 150 229Q194 230 209 223Q231 205 201 178" fill="#805445"/><path d="M89 133Q51 76 42 25Q90 26 125 73Q150 64 175 73Q210 26 258 25Q249 76 211 133Q211 191 150 201Q89 191 89 133Z" fill="#805445" stroke="#593a30" stroke-width="3" stroke-linejoin="round"/><path d="M54 38Q67 80 96 113L112 84Q81 47 54 38ZM246 38Q233 80 204 113L188 84Q219 47 246 38Z" fill="#e6abb5"/><g fill="none" stroke="#39251e" stroke-width="5" stroke-linecap="round"><path d="M108 132Q121 121 134 132M166 132Q179 121 192 132"/><path d="M150 154V164Q140 175 132 167M150 164Q160 175 168 167"/></g><path d="M141 149Q150 145 159 149L150 158Z" fill="#e6abb5"/><g stroke="#e1c4af" stroke-width="2" stroke-linecap="round"><path d="M112 155L70 150M112 163L67 168M188 155L230 150M188 163L233 168"/></g><g fill="#d5a5a9"><circle cx="107" cy="147" r="6"/><circle cx="193" cy="147" r="6"/></g><text x="150" y="250" text-anchor="middle" font-size="13" font-family="system-ui" fill="currentColor">дежурный кот на связи</text></svg>
-<img id="cat" alt="Случайный кот" hidden referrerpolicy="no-referrer">
-<p class="meme-text" id="memeText" hidden></p>
-<div class="loading" id="loading" role="status"><span class="spinner" aria-hidden="true"></span>Кот уже в пути...</div>
-</div>
-<div class="caption" id="caption" aria-live="polite">Кот уже в пути.</div>
-<a id="source" class="source" href="#" target="_blank" rel="noopener noreferrer" hidden>Источник</a>
-</section>
-<button type="button" id="next">Ещё кота 🐾</button>
-<p class="foot" id="foot">Каждый кот — маленькая передышка.</p>
-<noscript><p>Для случайных котиков включи JavaScript.</p></noscript>
-</main>
+  <div class="wrap">
+    <div class="card">
+      <h1>Экстренная кототерапия</h1>
+      <p class="sub">Открываешь — получаешь случайного кота. Нажимаешь ещё раз — получаешь другого.</p>
+      <div id="status" class="status">Загружаю котов…</div>
+      <div class="imgbox">
+        <img id="memeImage" alt="Котомем" />
+        <div id="caption" class="caption"></div>
+      </div>
+      <div class="bar">
+        <button class="primary" id="nextBtn">Ещё кота 🐾</button>
+        <button id="resetBtn">Сбросить историю</button>
+      </div>
+      <div id="counter" class="counter"></div>
+      <div class="small">Сайт берёт мемы из локальной базы <code>memes.json</code>. Если ты позже обновишь эту базу через GitHub Action, NFC-ссылка останется той же, а мемов станет больше.</div>
+    </div>
+  </div>
 <script>
-'use strict';
-const el=id=>document.getElementById(id);
-const captions={
- sleepy:['Я не сплю. Я экономлю личность.','Пять минуточек. (рабочий день)','Сегодня я в режиме энергосбережения.','Будильник прозвенел. Я против.','Планы на вечер: горизонтальное развитие.','Я уже встал. Мысленно.','Лечь пораньше: 03:47.','Работа работой, а лежать по расписанию.'],
- angry:['Лицо человека, которому опять что-то надо.','Я не злой. Я просто всё понял.','Кто разрешил понедельнику существовать?','Мне бы тишины. И паштет.','Когда сказали «это на пять минут».','Не трогайте. Я в процессе недовольства.','Это был риторический мяу.','На сегодня лимит людей исчерпан.'],
- funny:['Когда мозг загрузился, но не полностью.','Мама, я всё контролирую. (нет)','Уровень интеллекта: пакетик шуршит.','Я и мои три оставшиеся нервные клетки.','Всё по плану. План потерялся.','Когда зашёл в комнату и забыл зачем.','Со мной всё нормально. Просто я такой.','Я не странный, я лимитированная серия.'],
- general:['Я пришёл. Проблемы не решил. Но пришёл.','Никаких мыслей. Только мяу.','Тревожность тревожностью, а вкусняшка по расписанию.','Я сегодня молодец. Доказательств нет.','Когда ничего не сделал, но уже устал.','Не мешайте, я красиво существую.','У меня диплом по лежанию.','Кот одобряет перерыв.','Главное — покушать. Остальное потом.','Я не опоздал. Я эффектно появился.','Когда решил начать новую жизнь после обеда.','Ушёл в себя. Там тоже кот.','Обстановка требует кота.','Задача на сегодня: быть котом. Справился.','Не задавайте сложных вопросов. Я пушистый.','Кто молодец? Ну я, очевидно.','Срочно. Нужен пакетик.','Когда планы отменились и стало хорошо.','У меня на это лапки.','Хочу отдыхать от отдыха.','Сейчас бы лежать и ни в чём не участвовать.','Уровень готовности к делам: мур.','Держусь на честном слове и корме.','Ничего не понимаю, но выгляжу уверенно.','Внутри меня два кота. Оба хотят есть.','Суета подождёт.','Я не ленивый. Я стратегически неподвижный.','Пусть мир немного подождёт.','Кот дня: просто существует и уже прекрасен.','Если что, я моральная поддержка.','Не знаю как, но мы справимся.','Сегодня можно ничего никому не доказывать.','Принёс немного пушистого спокойствия.','Я за тебя. Но сначала поем.','Когда сказали, что можно домой.','День был сложный. Вот кот.','Делать дела? Не слышал.','У меня всё под контролем. Под каким — не уточнял.','Профессионально занят собой.','Кототерапия назначена. Возражения не принимаются.','Сохраняю спокойствие. Внешне.','Просто посмотри на мои лапки.','Сложные времена требуют мягкого живота.','Я пришёл напомнить, что отдых — тоже дело.','Сегодня без геройства, пожалуйста.','Надо было стать котом.','На связи отдел пушистой поддержки.','Кот не осуждает. Кот хочет есть.','Когда в голове только звук открывающегося холодильника.','Время срочно ничего не делать.','Я в ресурсе. Ресурс — сон.','Лапки есть, вопросов нет.','Нормально всё. Мяу.','А может, просто чай и плед?','На сегодня достаточно подвигов.','Я бы помог, но у меня лапы.','Небольшой кот для большого дня.','Я не обязан понимать, чтобы поддерживать.','Хорошая новость: кот на месте.','Всё будет. А пока — кот.']};
-const allPhrases=[...new Set(Object.values(captions).flat())];
-let busy=false, queue=[], lastId='';
-function read(key){try{let a=JSON.parse(localStorage.getItem(key)||'[]');return Array.isArray(a)?a.filter(x=>typeof x==='string'):[]}catch{return []}}
-function save(key,arr){try{localStorage.setItem(key,JSON.stringify(arr))}catch{}}
-const seenKey='cat-therapy-ru-direct-v1-seen', phraseKey='cat-therapy-v2-phrases';
-let seen=new Set(read(seenKey)), usedPhrases=new Set(read(phraseKey));
-function remember(id){seen.add(id);save(seenKey,[...seen].slice(-2500))}
-function pick(a){return a[Math.floor(Math.random()*a.length)]}
-function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function phrase(tags=[]){let t=tags.join(' ').toLowerCase();let group=/sleep|nap|tired/.test(t)?'sleepy':/angry|grumpy|mad/.test(t)?'angry':/funny|silly|derp/.test(t)?'funny':'general';let options=captions[group].filter(x=>!usedPhrases.has(x));if(!options.length)options=allPhrases.filter(x=>!usedPhrases.has(x));if(!options.length){let last=[...usedPhrases].at(-1);usedPhrases=new Set(last?[last]:[]);options=captions[group].filter(x=>!usedPhrases.has(x))}let text=pick(options);usedPhrases.add(text);save(phraseKey,[...usedPhrases]);return text}
-function theme(){const h=new Date().getHours(),night=h>=20||h<7;document.documentElement.classList.toggle('night',night);document.querySelector('meta[name=theme-color]').content=night?'#151b30':'#f6eee6';el('subtitle').textContent=night?'Ночная смена пушистых специалистов.':'Один кот — одна маленькая передышка.'}
-const urls = [
-  "https://anekdotbar.ru/uploads/posts/2021-08/1628584499_mem-s-kotom_-ty-chto-to-skazal.jpg",
-  "https://anekdotbar.ru/uploads/posts/2021-08/1628583457_mem-s-kotom_-hitraya-popa.jpg",
-  "https://anekdotbar.ru/uploads/posts/2021-08/1628582831_mem-s-kotom_-a-pylesos-ushel.jpg",
-  "https://anekdotbar.ru/uploads/posts/2021-08/1628582528_mem-s-kotom_-a-potom-glaza-nochyu-svetyatsya.jpg",
-  "https://anekdotbar.ru/uploads/posts/2021-08/1628079202_mem_-kot-bazovaya-komplektaciya.jpg",
-  "https://cs8.babysfera.ru/s/660x/a/f/0/f/00800e4d3fb7e480cb6de026355b44d6452.jpeg",
-  "https://cs8.babysfera.ru/s/660x/7/4/f/f/008f3cf4b4c01b5ca3f5315889b2b1b8918.jpeg",
-  "https://cs8.babysfera.ru/s/660x/9/f/2/f/008649866be20c70fc2ef5ffbf7ca1f4ada.jpeg",
-  "https://cs8.babysfera.ru/s/660x/e/e/5/c/008ab59a9565e7453ba68a1de91b2f7f5fc.jpeg",
-  "https://cs8.babysfera.ru/s/660x/7/e/9/d/00882bd9ab372572433738bd877b05078e7.jpeg",
-  "https://cs8.babysfera.ru/s/660x/a/b/3/4/0086d487bc26a700eb6e3a7bd0449c7894a.jpeg",
-  "https://cs8.babysfera.ru/s/660x/3/a/2/a/008e1c0ce1a0997990bdd9883aae65ca749.jpeg",
-  "https://cs8.babysfera.ru/s/660x/9/8/3/f/0083aed0def5ef4e56595f00da2ffc9aee0.jpeg",
-  "https://cs8.babysfera.ru/s/660x/b/0/3/0/00828df39637931e3299b0bacfdbe31c292.jpeg",
-  "https://cs8.babysfera.ru/s/660x/c/9/b/d/008431c95b0864c8cfe78309f8767505a73.jpeg",
-  "https://cs8.babysfera.ru/s/660x/c/c/5/3/008fcbac3395a3f9134b9556b484d68e103.jpeg",
-  "https://cs8.babysfera.ru/s/660x/9/d/d/a/00837f6d42fdf0f1d3ed4e7a5f17c47c85b.jpeg",
-  "https://cs8.babysfera.ru/s/660x/1/7/7/9/008d82c31d37202cf4d893c158f121bef3a.jpeg",
-  "https://cs8.babysfera.ru/s/660x/e/1/6/e/008fab91b9a4c91d67bb85a4afe1c880b10.jpeg",
-  "https://cs8.babysfera.ru/s/660x/1/f/6/5/008edbbc6701d11864198d7c3fe39f41410.jpeg",
-  "https://cs8.babysfera.ru/s/660x/e/6/b/7/0084d2e65d5f94f88374ae35bc5a69c98cb.jpeg",
-  "https://cs8.babysfera.ru/s/660x/4/2/1/4/008bf5a8640ad17205052f76f4dd6897bc9.jpeg",
-  "https://cs8.babysfera.ru/s/660x/7/f/1/c/00884b57307f2a6656c06d4239709422f94.jpeg",
-  "https://cs8.babysfera.ru/s/660x/3/8/4/e/008c4efe61b849685ecedad78516d4b84e8.jpeg",
-  "https://cs8.babysfera.ru/s/660x/a/5/e/c/008238e9c64c67bc0f13a2a0afe1772d178.jpeg",
-  "https://cs8.babysfera.ru/s/660x/c/7/2/b/008b28be3d361d2c092b3e3c67a3d164f02.jpeg",
-  "https://cs8.babysfera.ru/s/660x/e/e/1/2/00816801b1d6ce3e0c25907a76ddb920a1d.jpeg"
-];
-const fishkiUrls = [
-  "https://cdn.fishki.net/upload/post/2020/01/26/3211572/b8aecd979f99c3e7965beb01f786a751.jpg",
-  "https://cdn.fishki.net/upload/post/2020/01/26/3211572/157927290915221322.jpg",
-  "https://cdn.fishki.net/upload/post/2020/01/26/3211572/157935556018347429.jpg",
-  "https://cdn.fishki.net/upload/post/2020/01/26/3211572/157985319913804102.jpg",
-  "https://cdn.fishki.net/upload/post/2020/01/26/3211572/157994172415425584.jpg",
-  "https://cdn.fishki.net/upload/post/2020/01/26/3211572/157996933115799273.jpg",
-  "https://cdn.fishki.net/upload/post/2020/01/26/3211572/1578917303163627588.jpg",
-  "https://cdn.fishki.net/upload/post/2020/01/26/3211572/1578924246198613168.jpg",
-  "https://cdn.fishki.net/upload/post/2020/01/26/3211572/1579094842125931632.jpg",
-  "https://cdn.fishki.net/upload/post/2020/01/26/3211572/1579109862126922683.jpg",
-  "https://cdn.fishki.net/upload/post/2020/01/26/3211572/1579199918148785768.jpg",
-  "https://cdn.fishki.net/upload/post/2020/01/26/3211572/1579203400148779349.jpg",
-  "https://cdn.fishki.net/upload/post/2020/01/26/3211572/1579505933188898996.jpg",
-  "https://cdn.fishki.net/upload/post/2020/01/26/3211572/1579506486143461888.jpg",
-  "https://cdn.fishki.net/upload/post/2020/01/26/3211572/1579526956131965205.jpg",
-  "https://cdn.fishki.net/upload/post/2020/01/26/3211572/fxhahiix1tm.jpg",
-  "https://cdn.fishki.net/upload/post/2020/01/26/3211572/tn/vf-xkxeojpq.jpg",
-  "https://cdn.fishki.net/upload/post/2020/01/26/3211572/c389816420a30b993adea31c2d23a7b6.png",
-  "https://cdn.fishki.net/upload/post/2020/01/26/3211572/tn/74b54510ebd5f92783aae78793dde4d3.jpg",
-  "https://cdn.fishki.net/upload/post/2020/01/26/3211572/tn/b3e2d4e765f5037db6d8dfd872ee0118.jpg",
-  "https://cdn.fishki.net/upload/post/2020/01/26/3211572/tn/907b3c2d3e0004650355e02bf2db09f8.jpg",
-  "https://cdn.fishki.net/upload/post/2020/01/26/3211572/tn/fb2ea818f09296ff2f50904f362f1f98.jpg",
-  "https://cdn.fishki.net/upload/post/2020/01/26/3211572/tn/56d29dd7ef352fbbb2bb3d5e4359a270.jpg",
-  "https://cdn.fishki.net/upload/post/2020/01/26/3211572/gallery/tn/omwo8trlp-s.jpg",
-  "https://cdn.fishki.net/upload/post/2020/01/26/3211572/gallery/tn/webgexgg2tk.jpg",
-  "https://cdn.fishki.net/upload/post/2020/01/26/3211572/gallery/tn/hd-0b2c94760d.jpg",
-  "https://cdn.fishki.net/upload/post/2020/01/26/3211572/gallery/tn/hd-29e5f88421.jpg",
-  "https://cdn.fishki.net/upload/post/2020/01/26/3211572/gallery/tn/hd-989c1cdc76.jpg",
-  "https://cdn.fishki.net/upload/post/2020/01/26/3211572/gallery/tn/hd-7353074546.jpg",
-  "https://cdn.fishki.net/upload/post/2020/01/26/3211572/gallery/tn/hd-ba81699a79.jpg"
-];
-urls.push(...fishkiUrls);
-const catalog=[...new Set(urls)].map(url=>({id:url,url,source:url.includes('fishki.net')?'https://m.fishki.net/3211572-20--zhiznennyh-i-dobryh-memov-s-kotikami.html':url.includes('anekdotbar.ru')?'https://anekdotbar.ru/memy/koty/':'https://www.baby.ru/articles/drugoe/memy-s-kotami/',label:url.includes('fishki.net')?'Fishki.net':url.includes('anekdotbar.ru')?'Anekdotbar':'Baby.ru'}));
-const orderKey='cat-therapy-v4-history';
-let history=read(orderKey).filter(id=>urls.includes(id));
-if(!history.length) history=[...seen].filter(id=>urls.includes(id));
-const cooldown=new Map();
-const cooldownMs=120000;
-function noteShown(id){history=history.filter(x=>x!==id);history.push(id);save(orderKey,history);remember(id);}
-// All successfully shown URLs are tracked across visits. Failed ones are not marked seen.
-// A fresh random queue is preferred to repeated pictures, with a temporary retry cooldown.
+const MEMES_URL = './memes.json';
+const LS_SEEN = 'cat_meme_seen_v2';
+const LS_LAST = 'cat_meme_last_v2';
+const LS_CAP = 'cat_meme_caption_seen_v2';
+let memes = [];
+let seen = new Set(JSON.parse(localStorage.getItem(LS_SEEN) || '[]'));
+let captionSeen = new Set(JSON.parse(localStorage.getItem(LS_CAP) || '[]'));
+let lastId = localStorage.getItem(LS_LAST) || '';
+const imgEl = document.getElementById('memeImage');
+const capEl = document.getElementById('caption');
+const statusEl = document.getElementById('status');
+const counterEl = document.getElementById('counter');
 
-function loadImage(item,ms=3800){return new Promise((resolve,reject)=>{const img=new Image();img.referrerPolicy='no-referrer';let done=false;const t=setTimeout(()=>finish(false),ms);function finish(ok){if(done)return;done=true;clearTimeout(t);img.onload=img.onerror=null;if(!ok)img.removeAttribute('src');ok?resolve({...item,img}):reject(Error('Image unavailable'))}img.onload=()=>finish(true);img.onerror=()=>finish(false);img.src=item.url})}
-function candidates(items){return shuffle(items.slice())}
-async function tryItems(items){
-  const ordered=items.slice();
-  for(let i=0;i<ordered.length;i+=5){
-    const group=ordered.slice(i,i+5);
-    // Wait for this batch, then take the earliest item in the shuffled order, not the fastest host.
-    const loaded=await Promise.all(group.map(async item=>{try{return await loadImage(item,2600)}catch{cooldown.set(item.id,Date.now()+cooldownMs);return null}}));
-    const first=loaded.find(Boolean);if(first)return first;
+function saveState(){
+  localStorage.setItem(LS_SEEN, JSON.stringify([...seen]));
+  localStorage.setItem(LS_CAP, JSON.stringify([...captionSeen]));
+  localStorage.setItem(LS_LAST, lastId || '');
+}
+function shuffle(a){
+  const arr = a.slice();
+  for(let i=arr.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [arr[i],arr[j]]=[arr[j],arr[i]]; }
+  return arr;
+}
+function updateCounter(){
+  const total = memes.length;
+  counterEl.textContent = total ? `Просмотрено: ${seen.size} из ${total}` : '';
+}
+function pickCaption(item){
+  const caps = (item.captions || []).filter(Boolean);
+  if(!caps.length) return 'Держи кота. Он старался.';
+  let candidates = caps.filter(c => !captionSeen.has(c));
+  if(!candidates.length){ captionSeen.clear(); candidates = caps.slice(); }
+  const chosen = candidates[Math.floor(Math.random()*candidates.length)];
+  captionSeen.add(chosen);
+  return chosen;
+}
+function pickNext(){
+  if(!memes.length) return;
+  let candidates = memes.filter(m => !seen.has(m.id) && m.id !== lastId);
+  if(!candidates.length){
+    seen.clear();
+    candidates = memes.filter(m => m.id !== lastId);
   }
-  return null;
+  if(!candidates.length) candidates = memes.slice();
+  const item = candidates[Math.floor(Math.random()*candidates.length)];
+  seen.add(item.id); lastId = item.id; saveState(); updateCounter(); renderItem(item);
 }
-async function catPhoto(){
-  // Read other-tab changes, if available. The list stores oldest to newest.
-  const stored=read(orderKey);if(stored.length)history=stored.filter(id=>urls.includes(id));
-  const latest=lastId||history.at(-1);
-  const ready=x=>(cooldown.get(x.id)||0)<=Date.now();
-  const unseen=candidates(catalog.filter(x=>!history.includes(x.id)&&x.id!==latest));
-  const fresh=await tryItems(unseen.filter(ready));if(fresh)return fresh;
-  // If every reachable picture has been shown, reuse least recently seen, never the last one.
-  const old=history.filter(id=>id!==latest).map(id=>catalog.find(x=>x.id===id)).filter(Boolean);
-  const repeat=await tryItems(old.filter(ready));if(repeat)return repeat;
-  // Retry only after all other eligible images failed. The last image is not reused.
-  return null;
+function renderItem(item){
+  statusEl.textContent = item.source ? `Источник: ${item.source}` : 'Кот найден.';
+  capEl.textContent = pickCaption(item);
+  saveState();
+  imgEl.onerror = () => {
+    statusEl.textContent = 'Не удалось загрузить этот мем, беру следующий…';
+    seen.add(item.id);
+    saveState();
+    setTimeout(pickNext, 250);
+  };
+  imgEl.src = item.image;
 }
-async function next(){if(busy)return;busy=true;theme();el('next').disabled=true;el('picture').setAttribute('aria-busy','true');el('loading').hidden=false;el('source').hidden=true;el('memeText').hidden=true;el('caption').textContent='Кот уже в пути.';try{const item=await catPhoto();if(item){lastId=item.id;noteShown(item.id);const old=el('cat');item.img.id='cat';item.img.alt='Случайный русскоязычный мем с котом';old.replaceWith(item.img);el('cat').hidden=false;el('fallback').hidden=true;el('source').href=item.source;el('source').textContent='Источник: '+item.label;el('source').hidden=false;el('foot').textContent='Новая порция кототерапии по кнопке.';el('caption').textContent='Свежая порция кототерапии.'}else{el('cat').hidden=true;el('fallback').hidden=false;el('foot').textContent='Новые картинки пока недоступны. Попробуй ещё раз чуть позже.';el('caption').textContent='Дежурный кот на связи.';el('memeText').textContent=phrase();el('memeText').hidden=false}}finally{el('loading').hidden=true;el('picture').setAttribute('aria-busy','false');el('next').disabled=false;busy=false}}
-el('next').addEventListener('click',next);theme();next();window.addEventListener('pageshow',e=>{if(e.persisted)next()});
+async function boot(){
+  try{
+    const res = await fetch(MEMES_URL, {cache:'no-store'});
+    memes = await res.json();
+    memes = memes.filter(x => x && x.id && x.image);
+    statusEl.textContent = `База загружена: ${memes.length} мемов.`;
+    updateCounter();
+    pickNext();
+  }catch(err){
+    statusEl.textContent = 'Не удалось загрузить memes.json';
+    capEl.textContent = 'Попробуй обновить страницу или проверь, что файл memes.json есть в репозитории.';
+  }
+}
+document.getElementById('nextBtn').addEventListener('click', pickNext);
+document.getElementById('resetBtn').addEventListener('click', ()=>{seen.clear();captionSeen.clear();lastId='';saveState();updateCounter();statusEl.textContent='История сброшена.';pickNext();});
+boot();
 </script>
 </body>
 </html>
